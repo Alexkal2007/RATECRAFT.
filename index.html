@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RateCraft — Rate & Discover the Best Minecraft Servers</title>
+<meta name="description" content="RateCraft is a free community platform to rate and discover the best Minecraft servers. Browse top-rated servers, vote with a 5-star system, and add your own server.">
+<meta name="keywords" content="minecraft servers, best minecraft servers, rate minecraft server, minecraft server list, top minecraft servers">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:title" content="RateCraft — Rate & Discover the Best Minecraft Servers">
+<meta property="og:description" content="Browse, rate, and discover the best Minecraft servers. Vote with 5 stars and add your own server for free.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="loader-block"></div>
+  <p>Loading servers…</p>
+</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================================================ -->
+<!-- NAV                                                           -->
+<!-- ============================================================ -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <span class="brand-block" aria-hidden="true"></span>
+      <span class="brand-name">RateCraft</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#top-rated" class="nav-link">Top Rated</a>
+      <a href="#add-server" class="nav-link">Add Server</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ -->
+<!-- 1. HERO                                                       -->
+<!-- ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="eyebrow">The community Minecraft server hub</p>
+    <h1>RateCraft</h1>
+    <p class="hero-sub">Rate and discover the best Minecraft servers — ranked by real players, updated in real time.</p>
+    <div class="hero-actions">
+      <a href="#servers" class="btn-primary">Start Rating</a>
+      <a href="#add-server" class="btn-ghost">Add Your Server</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong id="statServerCount">0</strong><span>Servers listed</span></div>
+      <div><strong id="statVoteCount">0</strong><span>Total votes cast</span></div>
+      <div><strong id="statAvg">0.0</strong><span>Average rating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. HOW IT WORKS                                               -->
+<!-- ============================================================ -->
+<section class="how-it-works" id="how-it-works">
+  <h2>How RateCraft Works</h2>
+  <p class="section-sub">Three simple steps to find your next favorite server.</p>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-icon">🔍</div>
+      <h3>1. Browse &amp; Search</h3>
+      <p>Explore the full list of community Minecraft servers, or use the search bar to find a specific server by name.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-icon">⭐</div>
+      <h3>2. Rate What You Play</h3>
+      <p>Click 1 to 5 stars on any server card to cast your vote. Your rating is saved instantly and updates the server's average.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-icon">🏆</div>
+      <h3>3. Discover Top Rated</h3>
+      <p>Jump to the Top Rated leaderboard to see which servers the community loves most, sorted live by average rating.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ad-slot"><span>Ad Space</span></div>
+
+<!-- ============================================================ -->
+<!-- 3+4. SEARCH + SERVER CARDS                                    -->
+<!-- ============================================================ -->
+<section class="servers-section" id="servers">
+  <h2>All Servers</h2>
+  <p class="section-sub">Search by server name and click the stars to rate.</p>
+
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchInput" placeholder="Search servers by name...">
+  </div>
+
+  <div class="server-grid" id="serverGrid"></div>
+  <p class="empty-msg" id="emptyMsg">No servers found. Try a different search, or add your own below.</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOP RATED LEADERBOARD                                         -->
+<!-- ============================================================ -->
+<section class="leaderboard-section" id="top-rated">
+  <h2>🏆 Top Rated Servers</h2>
+  <p class="section-sub">Ranked live by community average rating.</p>
+  <ol class="leaderboard" id="leaderboardList"></ol>
+</section>
+
+<div class="ad-slot"><span>Ad Space</span></div>
+
+<!-- ============================================================ -->
+<!-- ADD SERVER                                                    -->
+<!-- ============================================================ -->
+<section class="add-server-section" id="add-server">
+  <h2>Add Your Server</h2>
+  <p class="section-sub">List your Minecraft server for free — it appears instantly below.</p>
+
+  <form class="add-server-form" id="addServerForm">
+    <div class="form-field">
+      <label for="srvName">Server Name</label>
+      <input type="text" id="srvName" required maxlength="40" placeholder="e.g. SkyBlock Legends">
+    </div>
+    <div class="form-field">
+      <label for="srvIp">Server IP <span class="optional">(optional)</span></label>
+      <input type="text" id="srvIp" maxlength="40" placeholder="play.example.net">
+    </div>
+    <div class="form-field">
+      <label for="srvDesc">Short Description</label>
+      <textarea id="srvDesc" rows="3" maxlength="160" required placeholder="What makes your server worth playing?"></textarea>
+    </div>
+    <div class="form-field">
+      <label for="srvTag">Game Mode</label>
+      <select id="srvTag">
+        <option>Survival</option>
+        <option>SkyBlock</option>
+        <option>Factions</option>
+        <option>Creative</option>
+        <option>Minigames</option>
+        <option>Modded</option>
+        <option>Hardcore</option>
+      </select>
+    </div>
+    <button type="submit" class="btn-primary">Add Server</button>
+    <p class="form-msg" id="addServerMsg" role="status"></p>
+  </form>
+</section>
+
+<!-- ============================================================ -->
+<!-- CONTACT                                                       -->
+<!-- ============================================================ -->
+<section class="contact-section" id="contact">
+  <h2>Contact</h2>
+  <p class="section-sub">Questions, partnership ideas, or a server to feature? Reach out.</p>
+  <div class="contact-cards">
+    <a class="contact-card" href="mailto:hello@ratecraft.gg">
+      <span class="contact-icon">✉️</span>
+      <span class="contact-label">Email</span>
+      <span class="contact-value">hello@ratecraft.gg</span>
+    </a>
+    <a class="contact-card" href="https://instagram.com/ratecraft" target="_blank" rel="noopener noreferrer">
+      <span class="contact-icon">📷</span>
+      <span class="contact-label">Instagram</span>
+      <span class="contact-value">@ratecraft</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                        -->
+<!-- ============================================================ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-block" aria-hidden="true"></span>
+      <span>RateCraft</span>
+    </div>
+    <p class="footer-copy">© 2026 RateCraft. Not affiliated with Mojang or Microsoft. Ratings are community-submitted and for informational purposes only.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
